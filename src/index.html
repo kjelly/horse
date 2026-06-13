@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>駿雅馬術學苑 - 互動式馬術教學與學習系統</title>
+  <meta name="description" content="專為馬術愛好者設計的數位學習平台。提供馬匹構造互動圖、馬具指南、馬匹步法聲音模擬器及騎乘姿勢檢定，幫助您掌握優雅的騎乘藝術。">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand-section">
+        <div class="brand-logo">馬</div>
+        <span class="brand-title">駿雅馬術學苑</span>
+      </div>
+      
+      <!-- Gamepad Connection Status -->
+      <div id="gamepad-status-container" style="padding: 0.5rem 0.8rem; margin: -0.2rem 1.2rem 1.2rem 1.2rem; border-radius: 8px; background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; font-size: 0.75rem; cursor: pointer; transition: background 0.15s ease;" onmouseover="this.style.background='rgba(255,255,255,0.06)'" onmouseout="this.style.background='rgba(255,255,255,0.02)'">
+        <span style="display: flex; align-items: center; gap: 0.45rem; color: var(--text-muted);" id="gamepad-status-lbl">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" id="gamepad-status-icon"><rect x="2" y="6" width="20" height="12" rx="3"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/></svg>
+          <span id="gamepad-status-text">未偵測到手把</span>
+        </span>
+        <div style="width: 7px; height: 7px; border-radius: 50%; background: #3f3f46; transition: all 0.2s ease;" id="gamepad-status-dot"></div>
+      </div>
+      
+      <ul class="nav-menu">
+        <li class="nav-item">
+          <div class="nav-link active" data-target="home">
+            <svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            <span>首頁介紹</span>
+          </div>
+        </li>
+        <li class="nav-item">
+          <div class="nav-link" data-target="anatomy">
+            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 14h-2v-2h2zm0-4h-2V7h2z"/></svg>
+            <span>馬匹構造</span>
+          </div>
+        </li>
+        <li class="nav-item">
+          <div class="nav-link" data-target="tack">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>鞍具馬具</span>
+          </div>
+        </li>
+        <li class="nav-item">
+          <div class="nav-link" data-target="gait">
+            <svg viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+            <span>步法模擬器</span>
+          </div>
+        </li>
+        <li class="nav-item">
+          <div class="nav-link" data-target="position">
+            <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg>
+            <span>姿勢與扶助</span>
+          </div>
+        </li>
+        <li class="nav-item">
+          <div class="nav-link" data-target="rein">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18.36 6.64a9 9 0 0 1 0 12.73M6 12h12M12 6v12"/></svg>
+            <span>韁繩聯繫區</span>
+          </div>
+        </li>
+        <li class="nav-item">
+          <div class="nav-link" data-target="arena">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>
+            <span>路線規劃器</span>
+          </div>
+        </li>
+        <li class="nav-item">
+          <div class="nav-link" data-target="behavior">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>行為解讀器</span>
+          </div>
+        </li>
+        <li class="nav-item">
+          <div class="nav-link" data-target="hometrainer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6h-2V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2z"/></svg>
+            <span>居家體能艙</span>
+          </div>
+        </li>
+        <li class="nav-item">
+          <div class="nav-link" data-target="quiz">
+            <svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            <span>知識檢定</span>
+          </div>
+        </li>
+      </ul>
+      
+      <div class="sidebar-footer">
+        <p>© 2026 駿雅馬術學苑</p>
+        <p>優雅與力量的數位傳承</p>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      
+      <!-- PAGE: HOME -->
+      <section id="page-home" class="page-section active">
+        <div class="hero-banner" style="background-image: url('assets/hero.jpg');">
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <span class="hero-tag">Equestrian Excellence</span>
+            <h1 class="hero-title">開啟您的馬術藝術之旅</h1>
+            <p class="hero-desc">馬術是一門人與馬默契協調的藝術。我們將透過精緻的互動式視覺、真實聲音模擬與科學的學習結構，帶您深入認識這項歷史悠久的紳士運動。</p>
+            <div style="display: flex; gap: 1rem;">
+              <button class="btn btn-primary" onclick="switchPage('anatomy')">探索馬匹構造</button>
+              <button class="btn btn-secondary" onclick="switchPage('gait')">體驗步法模擬</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <span class="section-subtitle">Learning Path</span>
+          <h2 class="section-title">五大數位核心課程</h2>
+        </div>
+
+        <div class="feature-grid">
+          <div class="feature-card" onclick="switchPage('anatomy')">
+            <div class="feature-icon-wrapper">
+              <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+            </div>
+            <h3 class="feature-title">馬匹構造圖</h3>
+            <p class="feature-desc">點擊與探索馬匹各部位的名稱與功能，理解與馬兒對話的生理基礎。</p>
+          </div>
+          <div class="feature-card" onclick="switchPage('tack')">
+            <div class="feature-icon-wrapper">
+              <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3 class="feature-title">鞍具與馬具</h3>
+            <p class="feature-desc">學習馬鞍、韁繩等裝備的用途、正確配戴方式與安全性檢查要點。</p>
+          </div>
+          <div class="feature-card" onclick="switchPage('gait')">
+            <div class="feature-icon-wrapper">
+              <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M11 5h2M12 9v12M5.6 5.6l1.4 1.4M18.4 5.6l-1.4 1.4"/></svg>
+            </div>
+            <h3 class="feature-title">步法聲音模擬</h3>
+            <p class="feature-desc">聆聽並觀察慢步、快步、慢跑與襲步的節奏，訓練您的聽覺與視覺節奏感。</p>
+          </div>
+          <div class="feature-card" onclick="switchPage('position')">
+            <div class="feature-icon-wrapper">
+              <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg>
+            </div>
+            <h3 class="feature-title">姿勢與自然扶助</h3>
+            <p class="feature-desc">剖析正確的騎乘中軸對齊，學習如何利用手、腿、重心引導馬匹運動。</p>
+          </div>
+          <div class="feature-card" onclick="switchPage('quiz')">
+            <div class="feature-icon-wrapper">
+              <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            </div>
+            <h3 class="feature-title">馬術知識檢定</h3>
+            <p class="feature-desc">接受隨機的馬術常識問答，挑戰自我並獲得虛擬合格騎士證書。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE: ANATOMY -->
+      <section id="page-anatomy" class="page-section">
+        <div class="section-header">
+          <span class="section-subtitle">Part 01 / Anatomy</span>
+          <h2 class="section-title">馬匹構造互動圖</h2>
+        </div>
+
+        <div class="anatomy-layout">
+          <!-- Left side: Interactive image container -->
+          <div class="anatomy-viewer">
+            <img src="assets/anatomy.jpg" alt="馬匹構造圖" class="anatomy-img">
+            
+            <!-- Hotspots (absolute positioning) -->
+            <div class="hotspot active" style="left: 15%; top: 32%;" data-id="muzzle"></div>
+            <div class="hotspot" style="left: 28%; top: 21%;" data-id="poll"></div>
+            <div class="hotspot" style="left: 36%; top: 32%;" data-id="neck"></div>
+            <div class="hotspot" style="left: 48%; top: 38%;" data-id="withers"></div>
+            <div class="hotspot" style="left: 62%; top: 38%;" data-id="back"></div>
+            <div class="hotspot" style="left: 80%; top: 37%;" data-id="croup"></div>
+            <div class="hotspot" style="left: 81%; top: 72%;" data-id="hock"></div>
+            <div class="hotspot" style="left: 83%; top: 92%;" data-id="hoof-back"></div>
+            <div class="hotspot" style="left: 54%; top: 92%;" data-id="hoof-front"></div>
+            <div class="hotspot" style="left: 54%; top: 83%;" data-id="fetlock"></div>
+            <div class="hotspot" style="left: 44%; top: 50%;" data-id="shoulder"></div>
+            <div class="hotspot" style="left: 35%; top: 54%;" data-id="chest"></div>
+          </div>
+
+          <!-- Right side: Detail description panel -->
+          <div class="anatomy-details">
+            <div class="detail-card">
+              <div class="detail-header">
+                <h3 class="detail-title-zh" id="anat-zh">口吻 / 馬鼻</h3>
+                <span class="detail-title-en" id="anat-en">Muzzle</span>
+              </div>
+              <div class="detail-body" id="anat-body">
+                口吻包含鼻子與嘴唇，擁有非常敏感的觸覺與嗅覺。馬匹依靠此部位來探索環境、辨識草料以及與同類進行社交接觸。在騎乘中，需注意馬嘴是否緊繃，這往往是馬匹緊張或銜鐵施壓過大的指針。
+              </div>
+              <div class="detail-tip">
+                <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 16v-4M12 8h.01"/></svg>
+                <span id="anat-tip">馬匹沒有呼吸用的嘴巴，牠們只能依靠鼻子呼吸，因此確保馬鼻孔暢通極為重要。</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE: TACK -->
+      <section id="page-tack" class="page-section">
+        <div class="section-header">
+          <span class="section-subtitle">Part 02 / Tack Guide</span>
+          <h2 class="section-title">鞍具與馬具指南</h2>
+        </div>
+
+        <div class="tack-layout">
+          <!-- Left side: Image and Active Display details -->
+          <div>
+            <div class="tack-viewer">
+              <img src="assets/tack.jpg" alt="鞍具與馬具" class="tack-img">
+            </div>
+            
+            <div class="tack-content-card">
+              <h3 id="tack-title" style="font-family: var(--font-display); font-size: 1.5rem; color: var(--accent-gold);">馬鞍 (Saddle)</h3>
+              <p id="tack-desc" style="color: var(--text-secondary);">馬鞍是騎手和馬匹之間最關鍵的連結橋樑。其核心功能是將騎手的體重均勻地分散在馬背的脊椎兩側肌肉上，防止集中施壓於特定脊椎骨上而導致馬匹受傷，同時為騎手提供深邃穩定的坐姿。</p>
+              <div class="tack-safety-box">
+                <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg>
+                <span id="tack-safety">安全要點：在每次上馬前，必須檢查鞍褥是否平整、鞍骨是否完好無裂痕，並確認肚帶（Girth）已經拉緊至適當的位置（能塞入一至兩指）。</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right side: Interactive Menu -->
+          <div class="tack-menu">
+            <div class="tack-item active" data-tack="saddle">
+              <div class="tack-item-info">
+                <span class="tack-item-zh">馬鞍</span>
+                <span class="tack-item-en">Saddle</span>
+              </div>
+              <svg class="tack-arrow" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+            
+            <div class="tack-item" data-tack="bridle">
+              <div class="tack-item-info">
+                <span class="tack-item-zh">韁繩與頭籠</span>
+                <span class="tack-item-en">Bridle & Reins</span>
+              </div>
+              <svg class="tack-arrow" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+
+            <div class="tack-item" data-tack="bit">
+              <div class="tack-item-info">
+                <span class="tack-item-zh">水勒銜</span>
+                <span class="tack-item-en">Bit</span>
+              </div>
+              <svg class="tack-arrow" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+
+            <div class="tack-item" data-tack="stirrups">
+              <div class="tack-item-info">
+                <span class="tack-item-zh">馬鐙與鐙帶</span>
+                <span class="tack-item-en">Stirrups & Leathers</span>
+              </div>
+              <svg class="tack-arrow" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+
+            <div class="tack-item" data-tack="pad">
+              <div class="tack-item-info">
+                <span class="tack-item-zh">鞍墊與汗墊</span>
+                <span class="tack-item-en">Saddle Pad / Numnah</span>
+              </div>
+              <svg class="tack-arrow" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+
+            <div class="tack-item" data-tack="girth">
+              <div class="tack-item-info">
+                <span class="tack-item-zh">肚帶</span>
+                <span class="tack-item-en">Girth</span>
+              </div>
+              <svg class="tack-arrow" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE: GAIT SIMULATOR -->
+      <section id="page-gait" class="page-section">
+        <div class="section-header">
+          <span class="section-subtitle">Part 03 / Gait Simulator</span>
+          <h2 class="section-title">馬匹步法聲音與動態模擬器</h2>
+        </div>
+
+        <div class="gait-container">
+          <!-- Left side: Simulator controls -->
+          <div class="simulator-control-panel">
+            <div class="gait-tabs">
+              <button class="gait-tab active" data-gait="walk">
+                <span>慢步</span>
+                <span class="en">Walk</span>
+              </button>
+              <button class="gait-tab" data-gait="trot">
+                <span>快步</span>
+                <span class="en">Trot</span>
+              </button>
+              <button class="gait-tab" data-gait="canter">
+                <span>慢跑</span>
+                <span class="en">Canter</span>
+              </button>
+              <button class="gait-tab" data-gait="gallop">
+                <span>襲步</span>
+                <span class="en">Gallop</span>
+              </button>
+            </div>
+
+            <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); padding: 1.5rem; border-radius: 15px;">
+              <h3 id="gait-name" style="color: var(--accent-gold); font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 0.5rem;">慢步 (Walk)</h3>
+              <p id="gait-desc" style="color: var(--text-secondary); font-size: 0.95rem;">四拍子步法，左右後前輪流落地，無騰空期。聽起來是均勻的四拍節奏 (1-2-3-4)。</p>
+            </div>
+
+            <div class="playback-row">
+              <div style="display: flex; gap: 1rem; align-items: center;">
+                <button class="play-btn" id="sim-play-btn" aria-label="播放模擬">
+                  <svg viewBox="0 0 24 24" id="play-svg"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                </button>
+                <div style="display: flex; flex-direction: column;">
+                  <span style="font-weight: 600; font-size: 1.05rem;" id="play-state-text">播放模擬</span>
+                  <span style="font-size: 0.8rem; color: var(--text-muted);" id="play-sub-text">點擊按鈕開啟馬匹運動</span>
+                </div>
+              </div>
+
+              <button class="audio-toggle" id="audio-toggle-btn">
+                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" id="audio-icon"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                <span id="audio-state-text">聲音開啟</span>
+              </button>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-header">
+                <span>模擬速度 (BPM / 每分鐘步數)</span>
+                <span class="bpm-value" id="bpm-display">80 BPM</span>
+              </div>
+              <input type="range" min="40" max="300" value="80" class="range-input" id="bpm-slider">
+            </div>
+
+            <div class="slider-group">
+              <span style="font-size: 0.9rem; font-weight: 500; color: var(--text-secondary);">節奏節拍器</span>
+              <div class="rhythm-indicator" id="rhythm-indicator-container">
+                <div class="beat-circle active" data-beat="1">1</div>
+                <div class="beat-circle" data-beat="2">2</div>
+                <div class="beat-circle" data-beat="3">3</div>
+                <div class="beat-circle" data-beat="4">4</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right side: Visual graphic output -->
+          <div class="gait-visualizer-card">
+            <div class="section-subtitle">Visualizer</div>
+            <h3 style="font-family: var(--font-display); font-size: 1.5rem;">動態步法軌跡</h3>
+            
+            <div class="gait-animation-viewport">
+              <!-- Animated Horse SVG -->
+              <svg id="horse-svg" viewBox="0 0 200 120" width="100%" height="100%">
+                <defs>
+                  <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#2a3d45" />
+                    <stop offset="100%" stop-color="#121d24" />
+                  </linearGradient>
+                </defs>
+                
+                <!-- Ground line -->
+                <line x1="10" y1="105" x2="190" y2="105" stroke="rgba(255,255,255,0.12)" stroke-width="2" stroke-dasharray="4 4"/>
+                
+                <!-- Back legs (drawn behind body) -->
+                <!-- Left Hind Leg (LH) -->
+                <g id="leg-lh-group" class="leg-group" style="transform-origin: 140px 55px;">
+                  <path id="leg-lh" d="M 140,55 L 142,75 L 140,95 L 144,103 L 138,103 Z" stroke="#141f24" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                  <path d="M 144,103 L 138,103 L 137,105 L 145,105 Z" fill="#9e843b"/> <!-- Hoof -->
+                </g>
+                
+                <!-- Left Fore Leg (LF) -->
+                <g id="leg-lf-group" class="leg-group" style="transform-origin: 70px 55px;">
+                  <path id="leg-lf" d="M 70,55 L 70,75 L 70,95 L 72,103 L 68,103 Z" stroke="#141f24" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                  <path d="M 72,103 L 68,103 L 67,105 L 73,105 Z" fill="#9e843b"/> <!-- Hoof -->
+                </g>
+
+                <!-- MAIN HORSE CORE GROUP (Moves up/down and rocks) -->
+                <g id="horse-core" style="transform-origin: 100px 60px;">
+                  <!-- Horse Body -->
+                  <path d="M 70,50 C 90,45 120,45 140,50 C 145,55 145,70 140,75 C 120,80 90,80 70,75 C 65,70 65,55 70,50 Z" fill="url(#bodyGrad)" stroke="rgba(255,255,255,0.1)" stroke-width="1.5"/>
+
+                  <!-- Neck -->
+                  <path d="M 75,55 L 60,25 C 60,25 55,20 50,25 C 45,30 48,35 48,35 L 67,65 Z" fill="url(#bodyGrad)"/>
+                  <!-- Head -->
+                  <path d="M 52,24 L 38,20 C 35,19 33,22 35,25 L 45,35 C 48,38 52,35 52,32 Z" fill="url(#bodyGrad)"/>
+                  <!-- Eye -->
+                  <circle cx="43" cy="25" r="1.5" fill="#dfba89"/>
+                  <!-- Ear -->
+                  <path d="M 50,23 L 53,13 L 47,16 Z" fill="url(#bodyGrad)"/>
+                  
+                  <!-- Mane -->
+                  <path d="M 60,25 Q 63,22 65,24 Q 68,26 70,23 Q 73,28 75,25" stroke="#dfba89" stroke-width="2.5" fill="none"/>
+                  <!-- Tail -->
+                  <path d="M 140,55 Q 155,60 150,90 Q 148,95 147,100" stroke="#dfba89" stroke-width="3" stroke-linecap="round" fill="none"/>
+                </g>
+                
+                <!-- Fore legs (drawn in front of body) -->
+                <!-- Right Fore Leg (RF) -->
+                <g id="leg-rf-group" class="leg-group" style="transform-origin: 78px 55px;">
+                  <path id="leg-rf" d="M 78,55 L 78,75 L 78,95 L 80,103 L 76,103 Z" stroke="#334b54" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                  <path d="M 80,103 L 76,103 L 75,105 L 81,105 Z" fill="#dfba89"/> <!-- Hoof -->
+                </g>
+                
+                <!-- Right Hind Leg (RH) -->
+                <g id="leg-rh-group" class="leg-group" style="transform-origin: 132px 55px;">
+                  <path id="leg-rh" d="M 132,55 L 130,75 L 132,95 L 134,103 L 130,103 Z" stroke="#334b54" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                  <path d="M 134,103 L 130,103 L 129,105 L 135,105 Z" fill="#dfba89"/> <!-- Hoof -->
+                </g>
+              </svg>
+            </div>
+            
+            <div style="font-size: 0.9rem; color: var(--text-secondary);">
+              <h4 style="color: var(--text-primary); font-weight: 600; margin-bottom: 0.3rem;">騎乘要領：</h4>
+              <span id="gait-tip-text">慢步時，騎手身體應隨馬匹頸部與身體的左右微幅擺動而放鬆，臀部坐在馬鞍中央，雙手維持溫和而穩定的韁繩聯繫。</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE: POSITION -->
+      <section id="page-position" class="page-section">
+        <div class="section-header">
+          <span class="section-subtitle">Part 04 / Riding Position</span>
+          <h2 class="section-title">騎乘姿勢與自然扶助</h2>
+        </div>
+
+        <div class="position-layout">
+          <!-- Left Side: Posture graphic & Toggle -->
+          <div class="posture-graphic-card">
+            <div class="posture-toggle-buttons">
+              <button class="posture-toggle active-correct" id="posture-btn-correct">正確姿勢</button>
+              <button class="posture-toggle" id="posture-btn-wrong">常見錯誤</button>
+            </div>
+
+            <div class="posture-viewport">
+              <svg viewBox="0 0 200 160" width="100%" height="100%">
+                <defs>
+                  <linearGradient id="bodyGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#2a3d45" />
+                    <stop offset="100%" stop-color="#121d24" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Ground -->
+                <line x1="10" y1="145" x2="190" y2="145" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+                
+                <!-- Stylized Horse Outline -->
+                <path d="M 50,110 C 65,85 135,85 150,110" stroke="rgba(255,255,255,0.15)" stroke-width="3" fill="none" />
+                <path d="M 110,95 C 130,95 145,100 150,110" stroke="rgba(255,255,255,0.15)" stroke-width="3" fill="none"/>
+                <path d="M 50,110 L 45,90 L 35,85 L 40,115 Z" fill="rgba(255,255,255,0.05)"/> <!-- Horse Neck/Head representation -->
+                
+                <!-- Saddle Representation -->
+                <path d="M 90,92 C 100,88 115,88 120,95 C 122,102 110,105 98,102 C 92,100 88,96 90,92 Z" fill="#4a3b2c" opacity="0.8"/>
+                
+                <!-- Rider Stick Figure -->
+                <g id="rider-group">
+                  <!-- Head -->
+                  <circle id="rider-head" cx="106" cy="30" r="10" fill="url(#bodyGrad2)" stroke="#dfba89" stroke-width="2"/>
+                  <circle cx="106" cy="30" r="2" fill="#dfba89"/> <!-- Helmet button -->
+                  <path d="M 96,25 L 116,25 L 110,20 Z" fill="#dfba89"/> <!-- Helmet Peak -->
+
+                  <!-- Spine (Back) -->
+                  <line id="rider-spine" x1="106" y1="40" x2="106" y2="90" stroke="#dfba89" stroke-width="4.5" stroke-linecap="round"/>
+                  
+                  <!-- Arm & Reins -->
+                  <polyline id="rider-arm" points="106,48 118,72 128,70" stroke="#dfba89" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                  <!-- Rein Line -->
+                  <line id="rider-rein" x1="128" y1="70" x2="42" y2="90" stroke="#d4af37" stroke-width="1.2" opacity="0.6"/>
+
+                  <!-- Upper Leg -->
+                  <line id="rider-thigh" x1="106" y1="90" x2="118" y2="112" stroke="#dfba89" stroke-width="4" stroke-linecap="round"/>
+                  <!-- Lower Leg -->
+                  <line id="rider-calf" x1="118" y1="112" x2="106" y2="135" stroke="#dfba89" stroke-width="4" stroke-linecap="round"/>
+                  <!-- Foot -->
+                  <line id="rider-foot" x1="106" y1="135" x2="114" y2="135" stroke="#d4af37" stroke-width="3" stroke-linecap="round"/>
+                  <!-- Stirrup iron representation -->
+                  <path d="M 102,130 L 118,130 L 118,138 L 102,138 Z" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" fill="none"/>
+                </g>
+
+                <!-- Alignment Line (Vertical Line connecting Ear, Shoulder, Hip, Heel) -->
+                <line id="posture-line" x1="106" y1="15" x2="106" y2="148" class="posture-alignment-line" stroke="#10b981" stroke-width="2"/>
+                
+                <!-- Glowing indicator dots on critical points -->
+                <circle id="dot-ear" cx="106" cy="30" r="4" fill="#10b981" />
+                <circle id="dot-shoulder" cx="106" cy="48" r="4" fill="#10b981" />
+                <circle id="dot-hip" cx="106" cy="90" r="4" fill="#10b981" />
+                <circle id="dot-heel" cx="106" cy="135" r="4" fill="#10b981" />
+              </svg>
+            </div>
+
+            <div class="posture-detail-card" id="posture-desc-box">
+              <h4 style="color: var(--accent-gold); font-weight: 700; margin-bottom: 0.5rem;" id="posture-status-title">正確的重力對齊線</h4>
+              <p style="color: var(--text-secondary);" id="posture-status-desc">在馬術騎乘中，最核心的姿勢指標是「耳-肩-臀-足跟」垂直對齊線。這代表騎手的重心與馬鞍的承載重心完全重疊。此姿勢能提供最天然的平衡，讓騎手无需緊繃肌肉去緊抓鞍具，從而能最敏感地感受馬匹的背部運動，並做出細微的扶助控制。</p>
+            </div>
+          </div>
+
+          <!-- Right Side: Natural Aids -->
+          <div class="aids-guide-card">
+            <div class="section-subtitle">Natural Aids</div>
+            <h3 style="font-family: var(--font-display); font-size: 1.5rem;">四大自然扶助 (Natural Aids)</h3>
+            <p style="color: var(--text-secondary); font-size: 0.95rem;">「扶助」是騎手與馬匹對話的語言。相較於馬鞭、馬刺等人工輔助工具，優秀的馬術更強調透過騎手自身軀體的細微變化來傳達指令。</p>
+            
+            <div class="aids-grid">
+              <div class="aid-item active" data-aid="seat">
+                <div class="aid-header">
+                  <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  <span>壓重與重心 (Seat)</span>
+                </div>
+                <span class="aid-short-desc">騎手最核心、最重要的隱形指揮扶助。</span>
+              </div>
+
+              <div class="aid-item" data-aid="legs">
+                <div class="aid-header">
+                  <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                  <span>腿部擠壓 (Legs)</span>
+                </div>
+                <span class="aid-short-desc">推動馬匹前進、加速與後軀轉向的動力源。</span>
+              </div>
+
+              <div class="aid-item" data-aid="hands">
+                <div class="aid-header">
+                  <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9z"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                  <span>韁繩引導 (Hands)</span>
+                </div>
+                <span class="aid-short-desc">承接前方動力、調整頭頸收縮與轉彎。</span>
+              </div>
+
+              <div class="aid-item" data-aid="voice">
+                <div class="aid-header">
+                  <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>
+                  <span>聲音信號 (Voice)</span>
+                </div>
+                <span class="aid-short-desc">輔助安撫、轉換步法與建立初期的信任。</span>
+              </div>
+            </div>
+
+            <div class="aid-full-desc-box" id="aid-desc-container">
+              <h4 style="color: var(--accent-gold); font-weight: 700; margin-bottom: 0.5rem;" id="aid-title-full">壓重與重心 (Seat / Weight)</h4>
+              <p style="color: var(--text-secondary); font-size: 0.95rem;" id="aid-text-full">重心是騎手坐在馬背上的重量分配。當您收縮腰腹核心、挺拔骨盆，您的重心會加深沉入馬鞍，傳遞「減速、收縮或停止」的信號；當您微微放鬆跟隨，重量順應馬匹節奏流動，則可暗示前進。它是最隱形但也最強大的高級馬術技術，避免了過度拉扯韁繩產生的反作用力。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE: REIN -->
+      <section id="page-rein" class="page-section">
+        <div class="section-header">
+          <span class="section-subtitle">Part 06 / Rein Tension Simulator</span>
+          <h2 class="section-title">韁繩聯繫與隨手反應模擬器</h2>
+        </div>
+        
+        <div class="position-layout">
+          <!-- Left: Game Viewport -->
+          <div class="posture-graphic-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="bpm-value" id="rein-score-display">得分: 0分</span>
+              <span id="rein-status-badge" style="padding: 0.35rem 0.8rem; border-radius: 50px; font-size: 0.8rem; font-weight: 600; background: rgba(255,255,255,0.05); color: var(--text-secondary);">尚未開始</span>
+            </div>
+            
+            <div class="posture-viewport" id="rein-game-area" style="cursor: crosshair; user-select: none;">
+              <!-- Simulated elements -->
+              <svg viewBox="0 0 200 120" width="100%" height="100%">
+                <!-- Horse head outline on the left -->
+                <path d="M 10,75 L 20,40 L 40,30 C 45,28 50,32 50,38 L 45,65 Q 40,75 35,80 L 15,80 Z" fill="#1b282f" stroke="rgba(255,255,255,0.15)" stroke-width="2"/>
+                <circle cx="38" cy="45" r="2" fill="#dfba89"/> <!-- eye -->
+                <path d="M 43,33 L 48,20 L 40,25 Z" fill="#1b282f"/> <!-- ear -->
+                <!-- Mouth Bit Pivot point (horse mouth) -->
+                <circle id="rein-mouth" cx="24" cy="70" r="5" fill="#dfba89"/>
+                
+                <!-- Rein Line -->
+                <path id="rein-line-path" d="M 24,70 Q 100,80 160,70" stroke="#dfba89" stroke-width="2" fill="none"/>
+                
+                <!-- Rider Hand (controlled by mouse) -->
+                <g id="rein-hand-group">
+                  <circle id="rein-hand" cx="160" cy="70" r="6" fill="#10b981"/>
+                  <!-- Arrow indicators pointing left/right -->
+                  <path d="M 148,70 L 152,66 L 152,74 Z M 172,70 L 168,66 L 168,74 Z" fill="rgba(255,255,255,0.3)"/>
+                </g>
+              </svg>
+              
+              <!-- Start overlay -->
+              <div id="rein-start-overlay" style="position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(11,17,20,0.85); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1rem; padding: 2rem; border-radius: 12px; text-align:center;">
+                <p style="font-size:0.95rem; color:var(--text-secondary);">將滑鼠移入此灰色視區，即可控制右側的「綠色手部」。請隨著左側「馬口」前後伸縮的幅度，平穩同步移動雙手，使下方的拉力指示計維持在綠色的「良好聯繫區」！</p>
+                <button class="btn btn-primary" id="rein-start-btn">開始聯繫模擬</button>
+              </div>
+            </div>
+            
+            <!-- Tension Gauge -->
+            <div class="slider-group">
+              <div class="slider-header">
+                <span>當前拉力聯繫 (Tension)</span>
+                <span class="bpm-value" id="rein-tension-display">0.0 kg</span>
+              </div>
+              <div style="height: 10px; background: var(--bg-tertiary); border-radius: 5px; position:relative; overflow:hidden; border: 1px solid var(--border-color);">
+                <!-- Zones -->
+                <div style="position:absolute; left:0; width:30%; height:100%; background: rgba(239, 68, 68, 0.25);"></div> <!-- Too Loose -->
+                <div style="position:absolute; left:30%; width:45%; height:100%; background: rgba(16, 185, 129, 0.35);"></div> <!-- Comfort -->
+                <div style="position:absolute; left:75%; width:25%; height:100%; background: rgba(239, 68, 68, 0.45);"></div> <!-- Too Tight -->
+                <!-- Indicator cursor -->
+                <div id="rein-tension-pointer" style="position:absolute; top:0; left:0%; width:4px; height:100%; background:#dfba89; transition: left 0.05s linear;"></div>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-muted);">
+                <span>過鬆 (Slack)</span>
+                <span style="color:var(--accent-emerald); font-weight: 600;">良好聯繫 (Contact)</span>
+                <span>過緊 (Hard Pull)</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Right: Instructions -->
+          <div class="aids-guide-card">
+            <div class="section-subtitle">Tension Training</div>
+            <h3 style="font-family: var(--font-display); font-size: 1.5rem;">如何維持「彈性聯繫」？</h3>
+            <p style="color: var(--text-secondary); font-size: 0.95rem;">馬在運動時，頭頸部會隨步法前後點頭或伸展。如果騎手雙手僵硬，韁繩就會在馬頭伸展時被扯緊、收回時變鬆，導致馬口疼痛或失去控制連繫。</p>
+            
+            <div class="posture-detail-card" style="background:var(--bg-primary);">
+              <h4 style="color: var(--accent-gold); font-weight:700; margin-bottom:0.3rem;">「跟隨的手」原則 (Following Hand)</h4>
+              <p style="color: var(--text-secondary); font-size:0.9rem;">騎手的手臂和手肘必須柔軟如彈簧，馬頭向前伸時，手部主動向前跟隨；馬頭收回時，手部平穩收回，使韁繩始終像一根**「微微拉緊的橡皮筋」**一樣，維持約 1.5 公斤的穩定輕微拉力。</p>
+            </div>
+            
+            <div class="detail-tip" id="rein-tip-box" style="transition: all 0.2s ease;">
+              <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 16v-4M12 8h.01"/></svg>
+              <span id="rein-feedback-text">準備開始。點擊「開始聯繫模擬」按鈕並滑入模擬區。</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE: ARENA -->
+      <section id="page-arena" class="page-section">
+        <div class="section-header">
+          <span class="section-subtitle">Part 07 / Arena Geometry</span>
+          <h2 class="section-title">馬場馬術路線規劃器 (20m x 40m)</h2>
+        </div>
+        
+        <div class="gait-container">
+          <!-- Left: Map -->
+          <div class="gait-visualizer-card">
+            <div class="gait-animation-viewport" style="height:320px; padding:10px;">
+              <svg viewBox="0 0 340 180" width="100%" height="100%" id="arena-svg">
+                <!-- Arena Sand Background -->
+                <rect x="20" y="20" width="300" height="140" rx="4" fill="#141d24" stroke="rgba(255,255,255,0.2)" stroke-width="3"/>
+                
+                <!-- Centerline -->
+                <line x1="20" y1="90" x2="320" y2="90" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" stroke-dasharray="6 4"/>
+                
+                <!-- Arena Letters Labels -->
+                <!-- Top Side -->
+                <text x="70" y="15" fill="var(--text-muted)" font-size="10" text-anchor="middle" font-weight="700">F</text>
+                <text x="170" y="15" fill="var(--text-muted)" font-size="10" text-anchor="middle" font-weight="700">B</text>
+                <text x="270" y="15" fill="var(--text-muted)" font-size="10" text-anchor="middle" font-weight="700">M</text>
+                
+                <!-- Bottom Side -->
+                <text x="70" y="175" fill="var(--text-muted)" font-size="10" text-anchor="middle" font-weight="700">K</text>
+                <text x="170" y="175" fill="var(--text-muted)" font-size="10" text-anchor="middle" font-weight="700">E</text>
+                <text x="270" y="175" fill="var(--text-muted)" font-size="10" text-anchor="middle" font-weight="700">H</text>
+                
+                <!-- Ends -->
+                <text x="10" y="94" fill="var(--text-muted)" font-size="10" text-anchor="middle" font-weight="700">A</text>
+                <text x="330" y="94" fill="var(--text-muted)" font-size="10" text-anchor="middle" font-weight="700">C</text>
+                
+                <!-- Center points -->
+                <text x="70" y="86" fill="rgba(255,255,255,0.15)" font-size="9" text-anchor="middle">D</text>
+                <text x="170" y="86" fill="var(--accent-gold)" font-size="10" text-anchor="middle" font-weight="700">X</text>
+                <text x="270" y="86" fill="rgba(255,255,255,0.15)" font-size="9" text-anchor="middle">G</text>
+                
+                <!-- Dynamic Pattern Path -->
+                <path id="arena-route-path" d="" stroke="var(--accent-gold)" stroke-width="2.5" fill="none" stroke-dasharray="1000" stroke-dashoffset="1000" style="transition: stroke-dashoffset 4s linear;"/>
+                
+                <!-- Runner horse dot -->
+                <circle id="arena-horse-dot" cx="0" cy="0" r="5" fill="#10b981" style="display:none;"/>
+              </svg>
+            </div>
+            
+            <div class="posture-detail-card" id="arena-desc-box">
+              <h4 style="color: var(--accent-gold); font-weight:700; margin-bottom:0.5rem;" id="arena-route-title">盛裝舞步幾何路線</h4>
+              <p style="color: var(--text-secondary); font-size:0.9rem;" id="arena-route-desc">請在右側選擇一項騎乘科目路線。馬場馬術（Dressage）強調騎手精準引導馬匹行經特定軌跡，這需要完美的身體扶助與目光引導。</p>
+            </div>
+          </div>
+          
+          <!-- Right: Buttons -->
+          <div class="simulator-control-panel" style="gap:1rem;">
+            <span style="font-weight:600; color:var(--text-primary); font-size:0.95rem;">選擇科目路線：</span>
+            
+            <div class="tack-menu">
+              <div class="tack-item active" data-route="circle">
+                <div class="tack-item-info">
+                  <span class="tack-item-zh">20米中心圈乘 (20m Circle at X)</span>
+                  <span class="tack-item-en">考驗馬匹柔軟彎曲與騎手外側扶助</span>
+                </div>
+              </div>
+              
+              <div class="tack-item" data-route="serpentine">
+                <div class="tack-item-info">
+                  <span class="tack-item-zh">三圈蛇形線 (3-Loop Serpentine)</span>
+                  <span class="tack-item-en">變更方向時的馬體換屈與重心轉移</span>
+                </div>
+              </div>
+              
+              <div class="tack-item" data-route="diagonal">
+                <div class="tack-item-info">
+                  <span class="tack-item-zh">斜對角換韁 (Change Rein on Diagonal)</span>
+                  <span class="tack-item-en">從 F 經 X 到 H，變更運動方向與換腳</span>
+                </div>
+              </div>
+              
+              <div class="tack-item" data-route="halfcircle">
+                <div class="tack-item-info">
+                  <span class="tack-item-zh">半圈乘變向 (Half Circle Change Rein)</span>
+                  <span class="tack-item-en">從 B 做出10米半圓後返回 centerline 變向</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE: BEHAVIOR -->
+      <section id="page-behavior" class="page-section">
+        <div class="section-header">
+          <span class="section-subtitle">Part 08 / Body Language</span>
+          <h2 class="section-title">馬匹行為與情緒解讀器</h2>
+        </div>
+        
+        <div class="position-layout">
+          <!-- Left: Graphic -->
+          <div class="posture-graphic-card">
+            <div class="posture-viewport" style="height:280px; background:var(--bg-primary);">
+              <svg viewBox="0 0 200 160" width="100%" height="100%">
+                <defs>
+                  <linearGradient id="bodyGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#2a3d45" />
+                    <stop offset="100%" stop-color="#121d24" />
+                  </linearGradient>
+                </defs>
+                
+                <!-- Ears -->
+                <g id="emot-ear-alert" style="display: block;">
+                  <path d="M 88,55 L 83,25 C 85,20 90,20 92,25 Z" fill="url(#bodyGrad3)" stroke="#dfba89" stroke-width="1.5"/>
+                  <path d="M 112,55 L 117,25 C 115,20 110,20 108,25 Z" fill="url(#bodyGrad3)" stroke="#dfba89" stroke-width="1.5"/>
+                </g>
+                <g id="emot-ear-angry" style="display: none;">
+                  <path d="M 88,58 L 118,50 C 122,53 118,58 112,58 Z" fill="url(#bodyGrad3)" stroke="#ef4444" stroke-width="1.5"/>
+                  <path d="M 112,58 L 82,50 C 78,53 82,58 88,58 Z" fill="url(#bodyGrad3)" stroke="#ef4444" stroke-width="1.5"/>
+                </g>
+                <g id="emot-ear-relaxed" style="display: none;">
+                  <path d="M 88,55 L 68,43 C 65,47 72,55 78,55 Z" fill="url(#bodyGrad3)" stroke="#10b981" stroke-width="1.5"/>
+                  <path d="M 112,55 L 132,43 C 135,47 128,55 122,55 Z" fill="url(#bodyGrad3)" stroke="#10b981" stroke-width="1.5"/>
+                </g>
+
+                <!-- Horse Head Profile -->
+                <path d="M 60,110 L 80,60 L 120,60 L 140,110 L 100,125 Z" fill="url(#bodyGrad3)" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+                <path d="M 70,115 L 75,100" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+                
+                <!-- Dynamic Eyes -->
+                <circle id="emot-eye-normal" cx="88" cy="80" r="3.5" fill="#dfba89" style="display:block;"/>
+                <g id="emot-eye-angry" style="display:none;">
+                  <ellipse cx="88" cy="80" rx="4" ry="3.5" fill="#fff"/>
+                  <circle cx="87" cy="80" r="2.2" fill="#000"/>
+                  <path d="M 82,75 L 94,78" stroke="#ef4444" stroke-width="1.5"/>
+                </g>
+                <g id="emot-eye-relaxed" style="display:none;">
+                  <path d="M 83,80 Q 88,77 93,80 Q 88,83 83,80 Z" fill="#dfba89"/>
+                  <line x1="83" y1="80" x2="93" y2="80" stroke="#121b20" stroke-width="1.5"/>
+                </g>
+                
+                <!-- Muzzle -->
+                <path d="M 105,112 A 5 5 0 0 0 115 112" stroke="rgba(255,255,255,0.2)" stroke-width="1.8" fill="none"/>
+              </svg>
+            </div>
+            
+            <div class="posture-detail-card" id="behave-desc-box">
+              <h4 style="color: var(--accent-gold); font-weight:700; margin-bottom:0.5rem;" id="behave-title">專注與好奇 (Alert & Curious)</h4>
+              <p style="color: var(--text-secondary); font-size:0.9rem;" id="behave-desc">當馬匹耳朵直立向前，眼光有神地注視某個方向時，代表牠對前方的物體非常好奇或有所戒備。此時馬匹聽覺與視覺高度集中。在騎乘中，如果馬匹耳朵突然豎起朝向某處，代表牠發現了新事物，騎手應提防牠可能產生的躲避或受驚動作。</p>
+            </div>
+          </div>
+          
+          <!-- Right: Tabs Buttons Menu -->
+          <div class="simulator-control-panel" style="gap:1rem;">
+            <span style="font-weight:600; color:var(--text-primary); font-size:0.95rem;">解讀馬匹肢體語言：</span>
+            
+            <div class="posture-toggle-buttons" style="background: var(--bg-tertiary); padding: 0.3rem; border-radius: 12px; gap:0.25rem;">
+              <button class="posture-toggle active-correct" id="behave-tab-ears" style="padding:0.6rem; font-size:0.85rem;">耳朵 (Ears)</button>
+              <button class="posture-toggle" id="behave-tab-tail" style="padding:0.6rem; font-size:0.85rem;">尾巴 (Tail)</button>
+              <button class="posture-toggle" id="behave-tab-posture" style="padding:0.6rem; font-size:0.85rem;">站姿 (Posture)</button>
+            </div>
+            
+            <div class="tack-menu" id="behave-sub-menu">
+              <!-- Submenu loaded by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE: HOMETRAINER -->
+      <section id="page-hometrainer" class="page-section">
+        <div class="section-header">
+          <span class="section-subtitle">Part 09 / Off-Horse Home Training</span>
+          <h2 class="section-title">居家馬術體能與平衡訓練艙</h2>
+        </div>
+
+        <!-- Hometrainer Sub-tabs -->
+        <div class="posture-toggle-buttons" style="background: var(--bg-secondary); padding: 0.4rem; border-radius: 12px; gap: 0.5rem; display: flex; max-width: 500px; margin: 0 auto 2rem auto; border: 1px solid var(--border-color);">
+          <button class="posture-toggle active-correct" id="ht-mode-timer-btn" style="flex:1; padding: 0.75rem; font-size: 0.9rem; font-weight:600; text-align:center;">自主體能與平衡</button>
+          <button class="posture-toggle" id="ht-mode-rhythm-btn" style="flex:1; padding: 0.75rem; font-size: 0.9rem; font-weight:600; text-align:center;">起乘快步對位挑戰</button>
+        </div>
+        
+        <!-- PANEL 1: WORKOUT TIMER -->
+        <div id="ht-timer-panel" class="position-layout">
+          <!-- Left: Workout Planner & Timer -->
+          <div class="posture-graphic-card">
+            <!-- Program tabs -->
+            <div class="posture-toggle-buttons" style="background: var(--bg-tertiary); padding: 0.3rem; border-radius: 12px; gap:0.25rem; display: grid; grid-template-columns: repeat(4, 1fr);">
+              <button class="posture-toggle active-correct" id="ht-tab-pelvis" style="padding:0.6rem; font-size:0.75rem;">骨盆與律動</button>
+              <button class="posture-toggle" id="ht-tab-core" style="padding:0.6rem; font-size:0.75rem;">核心與獨立</button>
+              <button class="posture-toggle" id="ht-tab-balance" style="padding:0.6rem; font-size:0.75rem;">平衡與下肢</button>
+              <button class="posture-toggle" id="ht-tab-safety" style="padding:0.6rem; font-size:0.75rem;">拉伸與安全</button>
+            </div>
+            
+            <!-- Dynamic Workout Selector -->
+            <div class="tack-menu" id="ht-workout-list">
+              <!-- Exercises injected by JS -->
+            </div>
+            
+            <!-- Timer Widget -->
+            <div style="background: var(--bg-primary); border-radius: 15px; padding: 1.5rem; border: 1px solid var(--border-color); display:flex; flex-direction:column; align-items:center; gap:1.2rem; position:relative; overflow:hidden;">
+              <div style="font-size:0.85rem; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted);" id="ht-timer-status">準備就緒</div>
+              
+              <!-- Circular Progress Bar -->
+              <div style="position:relative; width:120px; height:120px; display:flex; align-items:center; justify-content:center;">
+                <svg width="120" height="120" viewBox="0 0 120 120" style="transform: rotate(-90deg);">
+                  <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="6"/>
+                  <circle id="ht-timer-circle" cx="60" cy="60" r="52" fill="none" stroke="var(--accent-gold)" stroke-width="6" stroke-dasharray="327" stroke-dashoffset="0" style="transition: stroke-dashoffset 0.1s linear;"/>
+                </svg>
+                <div style="position:absolute; font-family:monospace; font-size:2rem; font-weight:700; color:var(--text-primary);" id="ht-timer-text">00:40</div>
+              </div>
+              
+              <!-- Timer controls -->
+              <div style="display:flex; gap:1rem; width:100%;">
+                <button class="btn btn-primary" id="ht-timer-play" style="flex:2; justify-content:center; padding:0.75rem 1rem;">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" id="ht-play-icon" style="margin-right:5px;"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                  <span id="ht-play-btn-text">開始訓練</span>
+                </button>
+                <button class="btn btn-secondary" id="ht-timer-reset" style="flex:1; justify-content:center; padding:0.75rem 1rem; font-size:0.9rem;">重置</button>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Right: Detailed guidance -->
+          <div class="aids-guide-card">
+            <div class="section-subtitle" id="ht-target-subtitle">Mobility Training</div>
+            <h3 style="font-family: var(--font-display); font-size: 1.5rem;" id="ht-exercise-title">骨盆前後傾 (Pelvic Tilts)</h3>
+            
+            <div class="posture-detail-card" style="background:var(--bg-primary);">
+              <h4 style="color: var(--accent-gold); font-weight:700; margin-bottom:0.3rem;">動作要領：</h4>
+              <p style="color: var(--text-secondary); font-size:0.9rem;" id="ht-exercise-steps">
+                <!-- Injected by JS -->
+              </p>
+            </div>
+            
+            <div class="detail-tip" style="border-color: rgba(16, 185, 129, 0.2); background: rgba(16, 185, 129, 0.04);">
+              <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" style="color:var(--accent-emerald);"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <div>
+                <h4 style="color: var(--text-primary); font-weight:700; margin-bottom:0.15rem;">馬背對應關係 (Saddle Translation)：</h4>
+                <span style="color: var(--text-secondary); font-size:0.9rem;" id="ht-saddle-effect">
+                  <!-- Injected by JS -->
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 2: RHYTHM CHALLENGE -->
+        <div id="ht-rhythm-panel" class="position-layout" style="display: none;">
+          <!-- Left: Rhythm Tapping Area -->
+          <div class="posture-graphic-card" style="align-items: center; text-align: center; gap: 1.2rem;">
+            <div style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted);">快步起乘 (Posting Trot) 對角肢對位</div>
+            
+            <!-- Rider Animation Viewport (SVG) -->
+            <div style="width: 100%; max-width: 320px; height: 180px; background: var(--bg-primary); border-radius: 15px; border: 1px solid var(--border-color); display: flex; justify-content: center; align-items: center; position: relative; overflow: hidden; box-shadow: inset 0 4px 20px rgba(0,0,0,0.4);">
+              <svg viewBox="0 0 160 100" width="100%" height="100%" id="ht-rhythm-svg">
+                <!-- Grid Lines (Backdrop) -->
+                <line x1="0" y1="52" x2="160" y2="52" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+                
+                <!-- Horse Outline -->
+                <path d="M 20,62 C 35,62 45,55 52,55 C 60,55 68,62 78,62 C 92,62 102,50 115,50 C 122,50 128,58 135,58 L 145,58" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="3" stroke-linecap="round"/>
+                <!-- Horse Head & Neck -->
+                <path d="M 115,50 L 128,28 L 134,30 L 126,55" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="3"/>
+                <!-- Rider Saddle Base (Fixed) -->
+                <path d="M 80,54 Q 90,57 95,54" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="2.5"/>
+                
+                <!-- Rider Body (Animated) -->
+                <g id="ht-rider-g" style="transition: transform 0.08s ease-out; transform-origin: 90px 54px;">
+                  <!-- Leg / Stirrup -->
+                  <path d="M 90,54 L 93,70 L 88,70" fill="none" stroke="var(--accent-gold)" stroke-width="2.5" stroke-linecap="round"/>
+                  <!-- Thigh -->
+                  <path d="M 90,54 L 84,41" fill="none" stroke="var(--text-primary)" stroke-width="3.2" stroke-linecap="round"/>
+                  <!-- Torso -->
+                  <path d="M 84,41 L 89,20" fill="none" stroke="var(--text-primary)" stroke-width="3.8" stroke-linecap="round"/>
+                  <!-- Head -->
+                  <circle cx="91" cy="14" r="5.5" fill="var(--text-primary)"/>
+                  <!-- Arm & Reins -->
+                  <path d="M 87,28 L 102,32" fill="none" stroke="var(--text-primary)" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M 102,32 L 128,31" fill="none" stroke="var(--accent-gold)" stroke-width="1.2" stroke-dasharray="2 2"/>
+                </g>
+                
+                <!-- Visual Tapping Cue (Flashing Ring) -->
+                <circle cx="90" cy="54" r="14" fill="none" stroke="var(--accent-emerald)" stroke-width="2.5" id="ht-tap-flash" style="opacity: 0; transform-origin: 90px 54px; transition: all 0.12s ease-out;"/>
+              </svg>
+              <!-- State Overlay Text (Up / Down) -->
+              <div id="ht-rider-state-text" style="position: absolute; bottom: 10px; right: 15px; font-family: monospace; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); background: rgba(0,0,0,0.5); padding: 0.25rem 0.6rem; border-radius: 5px; border: 1px solid var(--border-color);">坐下 (SIT)</div>
+            </div>
+
+            <!-- Rhythm Sliding Track -->
+            <div style="width: 100%; display: flex; flex-direction: column; gap: 0.35rem; margin-top: 0.2rem;">
+              <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-muted);">
+                <span>已過 (Past)</span>
+                <span style="color:var(--text-secondary); font-weight:600;">起乘對位軌道 (Trot Rhythm Timeline)</span>
+                <span>來臨 (Incoming)</span>
+              </div>
+              <div id="ht-game-track" style="position:relative; width:100%; height:46px; background:var(--bg-primary); border-radius:8px; border:1px solid var(--border-color); overflow:hidden; box-shadow: inset 0 2px 10px rgba(0,0,0,0.6);">
+                <!-- Hit target line at 20% -->
+                <div style="position:absolute; left:20%; top:0; width:3px; height:100%; background:var(--accent-gold); box-shadow:0 0 10px var(--accent-gold); z-index: 2;"></div>
+                <!-- Hit target circle -->
+                <div style="position:absolute; left:calc(20% - 15px); top:8px; width:30px; height:30px; border:2px dashed rgba(223, 186, 137, 0.5); border-radius:50%; z-index: 2; display: flex; align-items: center; justify-content: center;">
+                  <div style="width: 8px; height: 8px; background: rgba(223, 186, 137, 0.4); border-radius: 50%;"></div>
+                </div>
+                <!-- Moving beat dots container -->
+                <div id="ht-beat-dots-container" style="position:absolute; width:100%; height:100%; top:0; left:0;"></div>
+              </div>
+            </div>
+
+            <!-- Feedback Message -->
+            <div id="ht-rhythm-feedback" style="height: 28px; font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--text-muted); text-shadow: 0 2px 8px rgba(0,0,0,0.6); transition: color 0.1s ease;">點擊下方開始挑戰</div>
+
+            <!-- Big Tap Button -->
+            <button class="btn btn-primary" id="ht-rhythm-tap-btn" style="width: 100%; justify-content: center; padding: 1.1rem; font-size: 1.15rem; letter-spacing: 3px; border-radius: 12px; box-shadow: 0 4px 15px rgba(223,186,137,0.15); transition: all 0.1s ease;" disabled>
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" style="margin-right: 8px;"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              <span>起！(按空白鍵)</span>
+            </button>
+          </div>
+
+          <!-- Right: Game Guide & Stats -->
+          <div class="aids-guide-card">
+            <div class="section-subtitle">Trot Posting Challenge</div>
+            <h3 style="font-family: var(--font-display); font-size: 1.5rem;">起乘對位計分板</h3>
+
+            <!-- Stats grid -->
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; background: var(--bg-primary); padding: 1.5rem; border-radius: 15px; border: 1px solid var(--border-color); box-shadow: inset 0 2px 8px rgba(0,0,0,0.3);">
+              <div>
+                <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.2rem;">挑戰進度 (Progress)</div>
+                <div style="font-size: 1.5rem; font-weight: 700; font-family: monospace;" id="ht-game-progress">0 / 12 拍</div>
+              </div>
+              <div>
+                <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.2rem;">當前得分 (Score)</div>
+                <div style="font-size: 1.5rem; font-weight: 700; color: var(--accent-gold); font-family: monospace;" id="ht-game-score">0 分</div>
+              </div>
+              <div style="grid-column: span 2; height: 1px; background: var(--border-color); margin: 0.1rem 0;"></div>
+              <div>
+                <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.4rem;">判定明細</div>
+                <div style="font-size: 0.85rem; color: var(--text-secondary); display:flex; flex-direction:column; gap:0.25rem;">
+                  <span>完美 (Perfect): <b style="color:var(--accent-emerald); font-family: monospace;" id="ht-stat-perfect">0</b></span>
+                  <span>良好 (Good): <b style="color:#60a5fa; font-family: monospace;" id="ht-stat-good">0</b></span>
+                  <span>偏差 (Offbeat): <b style="color:var(--accent-gold); font-family: monospace;" id="ht-stat-off">0</b></span>
+                  <span>失誤 (Miss): <b style="color:#ef4444; font-family: monospace;" id="ht-stat-miss">0</b></span>
+                </div>
+              </div>
+              <div>
+                <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.4rem;">平均反應偏差 (Latency)</div>
+                <div style="font-size: 1.35rem; font-weight: 700; color: var(--text-primary); font-family: monospace;" id="ht-game-latency">0 ms</div>
+                <div style="font-size: 0.8rem; color: var(--accent-emerald); font-weight: 600; margin-top: 0.5rem;" id="ht-game-level">尚未判定</div>
+              </div>
+            </div>
+
+            <!-- Game actions -->
+            <div style="display: flex; gap: 1rem; width: 100%;">
+              <button class="btn btn-primary" id="ht-game-play-btn" style="flex: 2; justify-content: center; padding: 0.75rem;">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" style="margin-right:5px;" id="ht-game-play-icon"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <span id="ht-game-play-text">開始挑戰</span>
+              </button>
+              <button class="btn btn-secondary" id="ht-game-reset-btn" style="flex: 1; justify-content: center; padding: 0.75rem;">重置</button>
+            </div>
+
+            <div class="posture-detail-card" style="background:var(--bg-primary); padding: 1rem; border-radius: 12px; margin-top: 0.2rem;">
+              <h4 style="color: var(--accent-gold); font-weight:700; margin-bottom:0.3rem; font-size: 0.9rem;">快步起乘對角線 (Posting Diagonal) 說明：</h4>
+              <p style="color: var(--text-secondary); font-size:0.8rem; line-height: 1.5; margin: 0;">
+                在真實快步（140 BPM）中，馬匹踏步震動強烈，騎手必須用「一拍起立、一拍坐下」來減輕顛簸。<b>對角線規則</b>要求騎手在馬匹<b>外側前肢向跨出踏地</b>時正好臀部升起。本挑戰將合成雙拍子馬蹄聲，金色垂直線代表「外側對角前肢（左後+右前）」踏地落地點（即起立時機）。請在滾動金點抵達黃色目標線時精準按下「空白鍵」或按鈕起乘！
+              </p>
+            </div>
+          </div>
+        </div>
+      </section><!-- PAGE: QUIZ -->
+      <section id="page-quiz" class="page-section">
+        <div class="section-header">
+          <span class="section-subtitle">Part 05 / Evaluation</span>
+          <h2 class="section-title">馬術知識檢定</h2>
+        </div>
+
+        <div class="glass-card quiz-card">
+          
+          <!-- State 1: Intro -->
+          <div class="quiz-intro-state" id="quiz-state-intro">
+            <div class="quiz-icon">
+              <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg>
+            </div>
+            <h3 class="quiz-intro-title">準備好檢驗您的馬術學識了嗎？</h3>
+            <p class="quiz-intro-desc">本測驗精選 5 題關於馬匹生理、馬具裝配、步法與騎乘姿勢的核心考題。挑戰滿分，即可簽發專屬於您的「駿雅馬術學苑合格結業證書」！</p>
+            <button class="btn btn-primary" id="start-quiz-btn">開始知識檢定</button>
+          </div>
+
+          <!-- State 2: Play -->
+          <div class="quiz-play-state" id="quiz-state-play">
+            <div class="quiz-progress-bar-container">
+              <div class="quiz-progress-bar" id="quiz-progress"></div>
+            </div>
+            
+            <div class="quiz-meta-row">
+              <span id="quiz-qn-number">問題 1 / 5</span>
+              <span id="quiz-score-accum">當前分數: 0分</span>
+            </div>
+
+            <div class="quiz-question-card" id="quiz-question-text">
+              馬匹在「快步 (Trot)」時，是一種幾拍子的步法？
+            </div>
+
+            <div class="quiz-options-grid" id="quiz-options-container">
+              <!-- Render options dynamically -->
+            </div>
+
+            <div class="quiz-explanation-card" id="quiz-explanation-box">
+              <div class="quiz-explanation-title">
+                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                <span>解答剖析</span>
+              </div>
+              <p class="quiz-explanation-text" id="quiz-explanation-text">
+                快步（Trot）是馬匹對角肢同時落地的雙拍子對稱步法（如左後腿與右前腿同時落地，隨後是一小段懸空期，再由右後腿與左前腿同時落地）。
+              </p>
+            </div>
+
+            <div class="quiz-action-row">
+              <button class="btn btn-primary" id="quiz-next-btn" style="display: none;">下一題</button>
+            </div>
+          </div>
+
+          <!-- State 3: Result Certificate -->
+          <div class="quiz-result-state" id="quiz-state-result">
+            <h3 style="font-family: var(--font-display); font-size: 2rem; color: var(--accent-gold);">測驗完成！</h3>
+            
+            <div class="certificate-container" id="certificate">
+              <div class="cert-seal">🎖️</div>
+              <h4 class="cert-title">合格騎士認證</h4>
+              <p class="cert-subtitle">駿雅馬術學苑學術委員會簽發</p>
+              
+              <div class="cert-score" id="cert-final-score">80分</div>
+              <p class="cert-desc" id="cert-evaluation">
+                恭喜！您在馬術基礎構造、鞍具安全、步法節奏與平衡理論檢定中表現優異，特發此證以茲證明。
+              </p>
+              
+              <div class="cert-footer-row">
+                <div>
+                  <p style="font-weight: 600;">駿雅馬術學苑</p>
+                  <p style="font-size: 0.7rem;">數位學習中心主任 敬簽</p>
+                </div>
+                <div>
+                  <p>認證編號</p>
+                  <p class="cert-date" id="cert-number">JY-2026-0613</p>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn btn-secondary" id="quiz-restart-btn">重新挑戰</button>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="main.js"></script>
+  <!-- Gamepad Help Modal -->
+  <div id="gamepad-help-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(11, 17, 20, 0.85); z-index: 9999; align-items: center; justify-content: center; backdrop-filter: blur(5px);">
+    <div class="glass-card" style="width: 90%; max-width: 480px; padding: 2rem; border-radius: 20px; border: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 1.5rem; position: relative;">
+      <button id="gamepad-help-close" style="position: absolute; top: 1.2rem; right: 1.2rem; background: none; border: none; color: var(--text-muted); cursor: pointer; display: flex; align-items: center; justify-content: center;">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      
+      <div style="display: flex; align-items: center; gap: 0.65rem; color: var(--accent-gold);">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="3"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/></svg>
+        <h3 style="font-family: var(--font-display); font-size: 1.4rem; margin: 0;">無線手把操作指南</h3>
+      </div>
+      
+      <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0; line-height: 1.5;">您可以使用任何標準藍牙遊戲手把（如 Xbox, PlayStation, Switch Pro）來控制網站分頁與訓練操作，讓您在站立或進行體能動作時也能流暢控制！</p>
+      
+      <div style="display: flex; flex-direction: column; gap: 0.8rem; font-size: 0.9rem; color: var(--text-secondary);">
+        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.4rem;">
+          <span style="color: var(--text-primary); font-weight: 600;">L1 / R1 鍵 (Shoulder)</span>
+          <span>切換上一頁 / 下一頁</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.4rem;">
+          <span style="color: var(--text-primary); font-weight: 600;">A 鍵 (Cross / 底部鍵)</span>
+          <span>開始/暫停訓練 或 擊拍「起！」</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.4rem;">
+          <span style="color: var(--text-primary); font-weight: 600;">B 鍵 (Circle / 右側鍵)</span>
+          <span>重置計時器 或 節奏重新挑戰</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.4rem;">
+          <span style="color: var(--text-primary); font-weight: 600;">D-pad 左右 (D-Pad L/R)</span>
+          <span>切換體能分類 / 選擇路線</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.4rem;">
+          <span style="color: var(--text-primary); font-weight: 600;">D-pad 上下 (D-Pad U/D)</span>
+          <span>選擇動作項目</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.4rem;">
+          <span style="color: var(--text-primary); font-weight: 600;">左模擬搖桿 (Left Stick X)</span>
+          <span>控制韁繩模擬器的雙手左右</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding-bottom: 0.4rem;">
+          <span style="color: var(--text-primary); font-weight: 600;">Start / Options 鍵</span>
+          <span>開啟韁繩聯繫模擬遊戲</span>
+        </div>
+      </div>
+      
+      <button class="btn btn-primary" id="gamepad-help-ok-btn" style="width: 100%; justify-content: center; padding: 0.75rem;">我知道了</button>
+    </div>
+  </div>
+
+</body>
+</html>
+
